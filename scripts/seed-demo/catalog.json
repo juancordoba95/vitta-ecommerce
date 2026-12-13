@@ -1,0 +1,106 @@
+{
+  "categories": [
+    { "name": "Conjuntos", "slug": "conjuntos" },
+    { "name": "Bodies", "slug": "bodies" },
+    { "name": "Pijamas y batas", "slug": "pijamas-y-batas" },
+    { "name": "Accesorios", "slug": "accesorios" }
+  ],
+  "products": [
+    {
+      "slug": "demo-conjunto-encaje-floral",
+      "name": "Conjunto Encaje Floral",
+      "category": "conjuntos",
+      "price": 42900,
+      "description": "Corpiño con aro y bombacha tiro medio en encaje floral negro. Breteles regulables y broche trasero de tres posiciones.",
+      "variants": { "S": 4, "M": 7, "L": 3, "XL": 0 }
+    },
+    {
+      "slug": "demo-conjunto-tul-bordado",
+      "name": "Conjunto Tul Bordado",
+      "category": "conjuntos",
+      "price": 39900,
+      "description": "Corpiño triángulo sin aro y colaless en tul nude con bordado de flores. Liviano para el día a día.",
+      "variants": { "S": 6, "M": 2, "L": 1 }
+    },
+    {
+      "slug": "demo-conjunto-saten-rosa",
+      "name": "Conjunto Satén Rosa",
+      "category": "conjuntos",
+      "price": 36500,
+      "description": "Satén rosa empolvado con detalles de puntilla. Corpiño con taza soft y bombacha culotte.",
+      "variants": { "S": 5, "M": 5, "L": 4, "XL": 2 }
+    },
+    {
+      "slug": "demo-conjunto-microfibra-basico",
+      "name": "Conjunto Microfibra Básico",
+      "category": "conjuntos",
+      "price": 24900,
+      "description": "Microfibra sin costuras que no marca. Corpiño deportivo sin aro y vedetina. Ideal para usar todos los días.",
+      "variants": { "S": 10, "M": 12, "L": 8, "XL": 5 }
+    },
+    {
+      "slug": "demo-body-encaje-negro",
+      "name": "Body Encaje Negro",
+      "category": "bodies",
+      "price": 45900,
+      "description": "Body de encaje negro con escote en V profundo, espalda descubierta y broches en la entrepierna.",
+      "variants": { "S": 3, "M": 6, "L": 0 }
+    },
+    {
+      "slug": "demo-body-tul-bordo",
+      "name": "Body Tul Bordó",
+      "category": "bodies",
+      "price": 41500,
+      "description": "Tul transparente color bordó con aplicaciones de encaje en el busto y tiras cruzadas en la espalda.",
+      "variants": { "S": 2, "M": 4, "L": 3 }
+    },
+    {
+      "slug": "demo-body-lycra-escote-cuadrado",
+      "name": "Body Lycra Escote Cuadrado",
+      "category": "bodies",
+      "price": 28900,
+      "description": "Lycra negra con escote cuadrado y breteles finos. Para usar debajo de un blazer o con jean.",
+      "variants": { "S": 8, "M": 10, "L": 6 }
+    },
+    {
+      "slug": "demo-pijama-saten-champagne",
+      "name": "Pijama Satén Champagne",
+      "category": "pijamas-y-batas",
+      "price": 48500,
+      "description": "Camisa manga corta y short en satén champagne con ribete en contraste. Botones forrados.",
+      "variants": { "S": 3, "M": 5, "L": 4, "XL": 2 }
+    },
+    {
+      "slug": "demo-bata-kimono-saten",
+      "name": "Bata Kimono de Satén",
+      "category": "pijamas-y-batas",
+      "price": 52000,
+      "description": "Bata kimono de satén con mangas tres cuartos, cinto al tono y terminación de puntilla.",
+      "variants": { "S/M": 4, "L/XL": 3 }
+    },
+    {
+      "slug": "demo-portaligas-de-encaje",
+      "name": "Portaligas de Encaje",
+      "category": "accesorios",
+      "price": 18900,
+      "description": "Encaje negro con cuatro tiras regulables y broches metálicos. Combina con los conjuntos de encaje.",
+      "variants": { "S": 5, "M": 5, "L": 1 }
+    },
+    {
+      "slug": "demo-medias-red-cancan",
+      "name": "Medias Cancán de Red",
+      "category": "accesorios",
+      "price": 9900,
+      "description": "Medias cancán de red fina con cintura elastizada. Talle único.",
+      "variants": { "Único": 15 }
+    },
+    {
+      "slug": "demo-antifaz-de-saten",
+      "name": "Antifaz de Satén",
+      "category": "accesorios",
+      "price": 7500,
+      "description": "Antifaz para dormir en satén con elástico forrado. Viene en bolsita de regalo.",
+      "variants": { "Único": 0 }
+    }
+  ]
+}
