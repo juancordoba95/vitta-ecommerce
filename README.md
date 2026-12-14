@@ -9,12 +9,12 @@ Built end to end as a freelance project for a real client: Spring Boot REST API,
 
 **Live store:** https://vittabymarie.netlify.app
 
-**Demo admin:** <!-- TODO(juan): demo admin URL and credentials, or "available on request". Never the real store's admin account. -->
+No account needed: browse the catalog, add items to the cart and send the order on WhatsApp.
 
-<!-- TODO(juan): screenshots (store home, product detail, cart drawer, WhatsApp message, admin product editor):
+<!-- TODO(juan): screenshots (store home, product detail, cart drawer, WhatsApp message):
 ![Store home](docs/screenshots/home.png)
 ![Product detail](docs/screenshots/product.png)
-![Admin panel](docs/screenshots/admin.png) -->
+![Cart](docs/screenshots/cart.png) -->
 
 ## Features
 
