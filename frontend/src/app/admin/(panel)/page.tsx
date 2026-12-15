@@ -21,10 +21,10 @@ export default function AdminHomePage() {
           <li key={href}>
             <Link
               href={href}
-              className="flex h-full items-center justify-between rounded-soft border border-charcoal/10 bg-white/40 px-5 py-6 text-[0.7rem] tracking-label uppercase transition-colors hover:border-charcoal/40"
+              className="flex h-full items-center justify-between rounded-2xl border border-rose/15 bg-white px-5 py-6 text-[0.7rem] tracking-label uppercase transition-all hover:-translate-y-0.5 hover:border-rose/40"
             >
               {label}
-              <span aria-hidden>→</span>
+              <span aria-hidden className="text-rose">→</span>
             </Link>
           </li>
         ))}

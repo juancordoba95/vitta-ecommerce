@@ -37,7 +37,7 @@ export function NewProductForm({ categories }: Props) {
         <button
           type="submit"
           disabled={isPending}
-          className="h-12 flex-1 rounded-full bg-charcoal text-[0.7rem] tracking-label text-cream uppercase transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35 sm:flex-none sm:px-10"
+          className="h-12 flex-1 rounded-full bg-rose text-[0.7rem] tracking-label text-on-rose uppercase transition-colors hover:bg-rose-dark disabled:cursor-not-allowed disabled:opacity-35 sm:flex-none sm:px-10"
         >
           {isPending ? "Creando…" : "Crear producto"}
         </button>

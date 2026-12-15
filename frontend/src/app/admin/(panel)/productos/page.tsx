@@ -189,7 +189,7 @@ function PageHeader() {
       <h1 className="text-xs font-normal tracking-title uppercase">Productos</h1>
       <Link
         href="/admin/productos/nuevo"
-        className="rounded-full bg-charcoal px-4 py-2 text-[0.65rem] tracking-label text-cream uppercase transition-opacity hover:opacity-85"
+        className="rounded-full bg-rose px-4 py-2 text-[0.65rem] tracking-label text-on-rose uppercase transition-colors hover:bg-rose-dark"
       >
         + Nuevo producto
       </Link>
