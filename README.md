@@ -140,4 +140,4 @@ One branch per mission (`feat/`, `fix/`, `chore/`, `docs/`, `ci/`), Conventional
 ## Author
 
 Juan Diego Córdoba, backend developer (Java, Spring Boot).
-<!-- TODO(juan): LinkedIn and portfolio links. -->
+[LinkedIn](https://www.linkedin.com/in/juan-c%C3%B3rdoba-7159a023b/)
