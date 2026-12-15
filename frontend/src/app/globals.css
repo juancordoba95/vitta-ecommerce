@@ -32,6 +32,23 @@
   );
 }
 
+/*
+ * Admin dark mode. The panel only uses the brand tokens (plus white for input fills),
+ * so re-pointing them inverts every admin screen at once. `data-admin-theme` is set on
+ * <html> only inside /admin (see components/admin/admin-theme.tsx); the store never
+ * gets it. Accents are darkened so light text stays readable on them.
+ */
+html[data-admin-theme="dark"] {
+  color-scheme: dark;
+  --color-cream: #1d1918;
+  --color-charcoal: #efe6dd;
+  --color-white: #2b2523;
+  --color-butter: #6b5a24;
+  --color-peach: #8a5a4c;
+  --color-orchid: #7d4474;
+  --color-danger: #f0958a;
+}
+
 html {
   background-color: var(--color-cream);
   color: var(--color-charcoal);

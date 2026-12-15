@@ -3,6 +3,7 @@ import { Suspense, type ReactNode } from "react";
 import { Wordmark } from "@/components/wordmark";
 import { ADMIN_LINKS } from "@/lib/admin/links";
 import { AdminNavLinks } from "./admin-nav-links";
+import { AdminThemeToggle } from "./admin-theme";
 import { LogoutButton } from "./logout-button";
 
 /**
@@ -17,9 +18,12 @@ export function AdminShell({ account, children }: { account: ReactNode; children
           <Link href="/admin" aria-label="Vitta by Marie, inicio del panel">
             <Wordmark />
           </Link>
-          <span className="rounded-full bg-vitta-gradient px-3 py-1 text-[0.6rem] tracking-label uppercase">
-            Admin
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-vitta-gradient px-3 py-1 text-[0.6rem] tracking-label uppercase">
+              Admin
+            </span>
+            <AdminThemeToggle />
+          </div>
         </div>
         <nav aria-label="Panel" className="overflow-x-auto px-2 pb-3 lg:flex-1 lg:px-4">
           {/* Suspense prevents usePathname() from blocking prerendering of dynamic routes. */}
