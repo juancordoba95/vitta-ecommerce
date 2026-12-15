@@ -7,6 +7,12 @@
   --color-butter: #fff1b8;
   --color-peach: #fcd5c8;
   --color-orchid: #f7b6ee;
+  /* Accent: buttons, selected chips, badges. White text on rose passes AA (4.6:1). */
+  --color-rose: #b8566f;
+  --color-rose-dark: #a64d67;
+  --color-on-rose: #ffffff;
+  /* Warm page background for the store body (header and footer stay cream). */
+  --color-blush: #fbeee8;
   /* Form errors: a muted brick that reads on cream (AA for small text). */
   --color-danger: #9b3b33;
 
@@ -47,6 +53,10 @@ html[data-admin-theme="dark"] {
   --color-peach: #8a5a4c;
   --color-orchid: #7d4474;
   --color-danger: #f0958a;
+  --color-rose: #e690a8;
+  --color-rose-dark: #f0aec0;
+  --color-on-rose: #1d1918;
+  --color-blush: #262020;
 }
 
 html {

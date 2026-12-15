@@ -14,7 +14,7 @@ export default function NotFound() {
         </h1>
         <Link
           href="/"
-          className="mt-4 rounded-full bg-charcoal px-8 py-3.5 text-[0.7rem] tracking-label text-cream uppercase transition-opacity hover:opacity-85"
+          className="mt-4 rounded-full bg-rose px-8 py-3.5 text-[0.7rem] tracking-label text-on-rose uppercase transition-colors hover:bg-rose-dark"
         >
           Ver catálogo
         </Link>

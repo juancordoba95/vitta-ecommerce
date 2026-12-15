@@ -26,10 +26,10 @@ export function CategoryFilter({ categories, activeSlug }: CategoryFilterProps) 
               href={option.href}
               scroll={false}
               aria-current={option.active ? "page" : undefined}
-              className={`block rounded-full border px-5 py-2.5 text-[0.7rem] tracking-label whitespace-nowrap uppercase transition-colors ${
+              className={`block rounded-full border px-5 py-2 text-sm whitespace-nowrap transition-colors ${
                 option.active
-                  ? "border-charcoal bg-charcoal text-cream"
-                  : "border-charcoal/20 hover:border-charcoal"
+                  ? "border-rose bg-rose font-normal text-on-rose"
+                  : "border-rose/25 bg-white hover:border-rose"
               }`}
             >
               {option.label}

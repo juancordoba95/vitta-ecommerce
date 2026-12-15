@@ -8,7 +8,7 @@ export function StoreChrome({ children }: { children: ReactNode }) {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 bg-blush pb-20">{children}</main>
       <SiteFooter />
       <CartDrawer />
     </>

@@ -8,15 +8,18 @@ export default function Home({ searchParams }: PageProps<"/">) {
     <>
       <HeroBanner />
       <section
+        id="catalogo"
         aria-labelledby="catalog-title"
-        className="mx-auto max-w-6xl px-4 pt-12 sm:pt-16"
+        className="mx-auto max-w-6xl scroll-mt-6 px-4 pt-12 sm:pt-16"
       >
-        <h2
-          id="catalog-title"
-          className="mb-8 text-center text-xs font-normal tracking-title uppercase"
-        >
-          Nuestra colección
-        </h2>
+        <div className="mb-8 flex flex-col items-center gap-1 text-center">
+          <p className="text-[0.65rem] font-normal tracking-label text-rose-dark uppercase">
+            Nuestra colección
+          </p>
+          <h2 id="catalog-title" className="font-script text-4xl sm:text-5xl">
+            Elegí lo tuyo
+          </h2>
+        </div>
         {/* searchParams is runtime data: the catalog streams in after the static shell. */}
         <Suspense fallback={<CatalogSkeleton />}>
           <Catalog searchParams={searchParams} />

@@ -17,9 +17,9 @@ export function CatalogMessage({
   return (
     <div
       role="status"
-      className="mx-auto flex max-w-sm flex-col items-center gap-3 py-16 text-center"
+      className="mx-auto flex max-w-sm flex-col items-center gap-3 rounded-2xl border border-rose/10 bg-white px-6 py-12 text-center"
     >
-      <HeartIcon className="text-charcoal/50" />
+      <HeartIcon className="text-rose" />
       <p className="text-xs leading-relaxed font-normal tracking-label uppercase">
         {title}
       </p>

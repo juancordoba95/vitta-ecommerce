@@ -114,7 +114,7 @@ function CartContents({ onClose }: { onClose: () => void }) {
               href="/checkout"
               onClick={onClose}
               aria-describedby="checkout-hint"
-              className="flex h-12 w-full items-center justify-center rounded-full bg-charcoal text-[0.7rem] tracking-label text-cream uppercase transition-opacity hover:opacity-85"
+              className="flex h-12 w-full items-center justify-center rounded-full bg-rose text-[0.7rem] tracking-label text-on-rose uppercase transition-colors hover:bg-rose-dark"
             >
               Finalizar pedido
             </Link>
