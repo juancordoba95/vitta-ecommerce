@@ -24,6 +24,7 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
+import static org.mockito.BDDMockito.willThrow;
 import static org.mockito.Mockito.never;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -107,8 +108,29 @@ class AdminCategoryControllerTest {
 	}
 
 	@Test
-	void hasNoDelete() throws Exception {
-		mockMvc.perform(delete("/api/admin/categories/1").with(admin())).andExpect(status().isMethodNotAllowed());
+	void deleteReturnsNoContent() throws Exception {
+		mockMvc.perform(delete("/api/admin/categories/1").with(admin())).andExpect(status().isNoContent());
+		then(categoryService).should().delete(1L);
+	}
+
+	@Test
+	void deleteReturnsConflictWhenCategoryHasProducts() throws Exception {
+		willThrow(new ConflictException("Category 'bodies' still has products")).given(categoryService).delete(1L);
+
+		mockMvc.perform(delete("/api/admin/categories/1").with(admin())).andExpect(status().isConflict());
+	}
+
+	@Test
+	void deleteReturnsNotFound() throws Exception {
+		willThrow(new ResourceNotFoundException("Category", "9")).given(categoryService).delete(9L);
+
+		mockMvc.perform(delete("/api/admin/categories/9").with(admin())).andExpect(status().isNotFound());
+	}
+
+	@Test
+	void deleteRequiresToken() throws Exception {
+		mockMvc.perform(delete("/api/admin/categories/1")).andExpect(status().isUnauthorized());
+		then(categoryService).shouldHaveNoInteractions();
 	}
 
 	@Test

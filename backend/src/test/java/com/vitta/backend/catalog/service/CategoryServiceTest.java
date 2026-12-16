@@ -26,7 +26,7 @@ class CategoryServiceTest {
 
 	@Test
 	void findAllMapsCategoriesInRepositoryOrder() {
-		given(categoryRepository.findAllByOrderByNameAsc())
+		given(categoryRepository.findAllWithActiveProductsOrderByNameAsc())
 			.willReturn(List.of(new Category("Bodies", "bodies"), new Category("Conjuntos", "conjuntos")));
 
 		List<CategoryResponse> result = categoryService.findAll();
@@ -37,7 +37,7 @@ class CategoryServiceTest {
 
 	@Test
 	void findAllReturnsEmptyListWhenThereAreNoCategories() {
-		given(categoryRepository.findAllByOrderByNameAsc()).willReturn(List.of());
+		given(categoryRepository.findAllWithActiveProductsOrderByNameAsc()).willReturn(List.of());
 
 		assertThat(categoryService.findAll()).isEmpty();
 	}
