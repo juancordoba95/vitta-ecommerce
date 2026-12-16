@@ -25,13 +25,13 @@ export function CartButton() {
           : "Abrir carrito"
       }
       aria-haspopup="dialog"
-      className="relative flex h-11 w-11 items-center justify-center rounded-full transition-opacity hover:opacity-60"
+      className="relative flex h-12 w-12 items-center justify-center rounded-full border border-rose/20 bg-white transition-colors hover:border-rose/50 hover:bg-blush"
     >
-      <BagIcon width={22} height={22} />
+      <BagIcon width={26} height={26} strokeWidth={1.4} />
       {count > 0 && (
         <span
           aria-hidden="true"
-          className="absolute top-1 right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-charcoal px-1 text-[0.6rem] leading-none font-normal text-cream"
+          className="absolute top-0.5 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose px-1 text-[0.7rem] leading-none font-normal text-on-rose ring-2 ring-cream"
         >
           {count > MAX_BADGE ? `${MAX_BADGE}+` : count}
         </span>

@@ -17,7 +17,7 @@ export function AdminNavLinks() {
               href={href}
               aria-current={active ? "page" : undefined}
               className={`block rounded-full px-4 py-2 text-[0.7rem] tracking-label whitespace-nowrap uppercase transition-colors lg:rounded-soft ${
-                active ? "bg-peach/60" : "hover:bg-peach/30"
+                active ? "bg-rose/15 font-normal text-rose-dark" : "hover:bg-rose/10"
               }`}
             >
               {label}

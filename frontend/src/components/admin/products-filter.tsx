@@ -56,7 +56,7 @@ export function ProductsFilter({ categories, initialQ, initialCategoryId }: Prop
       </select>
       <button
         type="submit"
-        className="h-10 rounded-full bg-charcoal px-5 text-[0.65rem] tracking-label text-cream uppercase transition-opacity hover:opacity-85"
+        className="h-10 rounded-full bg-rose px-5 text-[0.65rem] tracking-label text-on-rose uppercase transition-colors hover:bg-rose-dark"
       >
         Buscar
       </button>

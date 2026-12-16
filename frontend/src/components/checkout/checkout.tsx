@@ -286,7 +286,7 @@ function CheckoutContent({ items }: { items: CartItem[] }) {
             type="submit"
             disabled={submitting || orderItems.length === 0}
             aria-describedby="checkout-submit-hint"
-            className="h-12 w-full rounded-full bg-charcoal text-[0.7rem] tracking-label text-cream uppercase transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35 sm:max-w-sm"
+            className="h-12 w-full rounded-full bg-rose text-[0.7rem] tracking-label text-on-rose uppercase transition-colors hover:bg-rose-dark disabled:cursor-not-allowed disabled:opacity-35 sm:max-w-sm"
           >
             {submitting ? "Verificando tu pedido…" : "Confirmar pedido"}
           </button>
@@ -310,7 +310,7 @@ function EmptyCheckout() {
       <p className="text-sm text-charcoal/70">Elegí lo que más te guste de la colección.</p>
       <Link
         href="/"
-        className="mt-4 rounded-full bg-charcoal px-8 py-3.5 text-[0.7rem] tracking-label text-cream uppercase transition-opacity hover:opacity-85"
+        className="mt-4 rounded-full bg-rose px-8 py-3.5 text-[0.7rem] tracking-label text-on-rose uppercase transition-colors hover:bg-rose-dark"
       >
         Ver catálogo
       </Link>
