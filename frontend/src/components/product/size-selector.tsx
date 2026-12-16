@@ -39,7 +39,7 @@ export function SizeSelector({
                 "flex h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm transition-colors select-none",
                 "peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-charcoal",
                 variant.available
-                  ? "cursor-pointer border-charcoal/20 hover:border-charcoal peer-checked:border-rose peer-checked:bg-rose peer-checked:text-on-rose"
+                  ? "cursor-pointer border-charcoal/20 hover:border-charcoal peer-checked:border-transparent peer-checked:btn-vitta"
                   : "cursor-not-allowed border-charcoal/10 text-charcoal/35 line-through",
               ].join(" ")}
             >

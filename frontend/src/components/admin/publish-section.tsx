@@ -48,7 +48,7 @@ export function PublishSection({ productId, initialActive, hasImages, hasStock }
           className={`h-10 rounded-full px-6 text-[0.7rem] tracking-label uppercase transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35 ${
             active
               ? "bg-charcoal/10 text-charcoal hover:bg-charcoal/20"
-              : "bg-rose text-on-rose"
+              : "btn-vitta "
           }`}
         >
           {loading ? "…" : active ? "Ocultar" : "Publicar"}

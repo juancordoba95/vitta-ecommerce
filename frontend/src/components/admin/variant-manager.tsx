@@ -116,7 +116,7 @@ function VariantRow({
             <button
               onClick={handleSaveStock}
               disabled={saving}
-              className="h-10 rounded-full bg-rose px-4 text-[0.65rem] tracking-label text-on-rose uppercase transition-colors hover:bg-rose-dark disabled:opacity-35"
+              className="h-10 rounded-full btn-vitta px-4 text-[0.65rem] tracking-label uppercase transition-[filter] hover:brightness-95 disabled:opacity-35"
             >
               {saving ? "…" : "Guardar"}
             </button>

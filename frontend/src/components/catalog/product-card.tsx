@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: ProductSummary }) {
         <div className="flex flex-1 flex-col px-1.5 pt-3 pb-1">
           <h3 className="text-sm leading-snug font-normal">{product.name}</h3>
           <p className="mt-1 text-[0.95rem] font-medium">{formatPrice(product.price)}</p>
-          <span className="mt-3 rounded-full bg-rose py-2 text-center text-[0.65rem] tracking-label text-on-rose uppercase transition-colors group-hover:bg-rose-dark">
+          <span className="mt-3 rounded-full btn-vitta py-2 text-center text-[0.65rem] tracking-label uppercase transition-colors group-hover:brightness-95">
             Ver producto
           </span>
         </div>

@@ -28,7 +28,7 @@ export function CategoryFilter({ categories, activeSlug }: CategoryFilterProps) 
               aria-current={option.active ? "page" : undefined}
               className={`block rounded-full border px-5 py-2 text-sm whitespace-nowrap transition-colors ${
                 option.active
-                  ? "border-rose bg-rose font-normal text-on-rose"
+                  ? "border-transparent btn-vitta font-normal "
                   : "border-rose/25 bg-white hover:border-rose"
               }`}
             >

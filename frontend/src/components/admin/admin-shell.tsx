@@ -19,7 +19,7 @@ export function AdminShell({ account, children }: { account: ReactNode; children
             <Wordmark />
           </Link>
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-vitta-gradient px-3 py-1 text-[0.6rem] tracking-label uppercase">
+            <span className="rounded-full btn-vitta px-3 py-1 text-[0.6rem] tracking-label uppercase">
               Admin
             </span>
             <AdminThemeToggle />

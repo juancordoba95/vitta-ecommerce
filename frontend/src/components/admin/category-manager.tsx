@@ -199,7 +199,7 @@ function EditCategoryRow({
         <button
           type="submit"
           disabled={saving}
-          className="h-9 rounded-full bg-rose px-5 text-[0.65rem] tracking-label text-on-rose uppercase transition-colors hover:bg-rose-dark disabled:opacity-35"
+          className="h-9 rounded-full btn-vitta px-5 text-[0.65rem] tracking-label uppercase transition-[filter] hover:brightness-95 disabled:opacity-35"
         >
           {saving ? "Guardando…" : "Guardar"}
         </button>
@@ -275,7 +275,7 @@ function CreateCategoryForm({
         <button
           type="submit"
           disabled={saving}
-          className="h-9 rounded-full bg-rose px-5 text-[0.65rem] tracking-label text-on-rose uppercase transition-colors hover:bg-rose-dark disabled:opacity-35"
+          className="h-9 rounded-full btn-vitta px-5 text-[0.65rem] tracking-label uppercase transition-[filter] hover:brightness-95 disabled:opacity-35"
         >
           {saving ? "Creando…" : "Crear"}
         </button>

@@ -7,7 +7,7 @@ import { useCartStore } from "@/lib/cart/cart-store";
 import { claimPendingOrder, usePendingOrder } from "@/lib/checkout/pending-order";
 
 const primaryButton =
-  "flex h-12 w-full items-center justify-center rounded-full bg-rose px-8 text-[0.7rem] tracking-label text-on-rose uppercase transition-colors hover:bg-rose-dark";
+  "flex h-12 w-full items-center justify-center rounded-full btn-vitta px-8 text-[0.7rem] tracking-label  uppercase transition-[filter] hover:brightness-95";
 
 const secondaryButton =
   "flex h-12 w-full items-center justify-center rounded-full border border-charcoal/30 px-8 text-[0.7rem] tracking-label uppercase transition-colors hover:border-charcoal";

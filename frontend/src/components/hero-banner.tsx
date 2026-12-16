@@ -12,7 +12,7 @@ export function HeroBanner() {
           <p className="font-script text-2xl sm:text-3xl">con amor, Marie</p>
           <a
             href="#catalogo"
-            className="mt-2 rounded-full bg-charcoal px-7 py-3 text-[0.7rem] tracking-label text-cream uppercase transition-colors hover:bg-charcoal/85"
+            className="mt-2 rounded-full border border-white btn-vitta-reverse px-7 py-3 text-[0.7rem] font-normal tracking-label uppercase shadow-[0_6px_18px_-10px_rgb(43_37_35/0.45)] transition-[filter] hover:brightness-95"
           >
             Ver colección
           </a>
