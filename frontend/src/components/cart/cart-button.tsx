@@ -31,7 +31,7 @@ export function CartButton() {
       {count > 0 && (
         <span
           aria-hidden="true"
-          className="absolute top-0.5 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose px-1 text-[0.7rem] leading-none font-normal text-on-rose ring-2 ring-cream"
+          className="absolute top-0.5 right-0 flex h-5 min-w-5 items-center justify-center rounded-full btn-vitta px-1 text-[0.7rem] leading-none font-normal ring-2 ring-cream"
         >
           {count > MAX_BADGE ? `${MAX_BADGE}+` : count}
         </span>

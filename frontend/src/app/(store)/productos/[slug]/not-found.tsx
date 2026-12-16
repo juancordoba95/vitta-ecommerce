@@ -14,7 +14,7 @@ export default function ProductNotFound() {
       </p>
       <Link
         href="/"
-        className="mt-4 rounded-full bg-rose px-8 py-3.5 text-[0.7rem] tracking-label text-on-rose uppercase transition-colors hover:bg-rose-dark"
+        className="mt-4 rounded-full btn-vitta px-8 py-3.5 text-[0.7rem] tracking-label uppercase transition-[filter] hover:brightness-95"
       >
         Volver al catálogo
       </Link>

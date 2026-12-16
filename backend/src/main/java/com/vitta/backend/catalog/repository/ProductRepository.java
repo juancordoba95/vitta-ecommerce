@@ -27,6 +27,9 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
 	boolean existsBySlug(String slug);
 
+	/** Any product, active or not, still pointing at the category. */
+	boolean existsByCategoryId(Long categoryId);
+
 	boolean existsBySlugAndIdNot(String slug, Long id);
 
 	/**

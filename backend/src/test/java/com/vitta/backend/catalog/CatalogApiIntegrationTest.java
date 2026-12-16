@@ -55,6 +55,10 @@ class CatalogApiIntegrationTest {
 
 		Category conjuntos = categoryRepository.save(new Category("Conjuntos", "conjuntos"));
 		Category bodies = categoryRepository.save(new Category("Bodies", "bodies"));
+		// No products at all: must not show up as a store filter.
+		categoryRepository.save(new Category("Accesorios", "accesorios"));
+		// Only a hidden product: must not show up either.
+		Category medias = categoryRepository.save(new Category("Medias", "medias"));
 
 		Product encaje = new Product("Conjunto Encaje Floral", "conjunto-encaje-floral", "Encaje negro",
 				new BigDecimal("42900.00"), conjuntos, "https://placehold.co/600x800", true);
@@ -69,6 +73,8 @@ class CatalogApiIntegrationTest {
 				new BigDecimal("45900.00"), bodies, "https://placehold.co/600x800", true));
 		productRepository.save(new Product("Body Lycra Basico", "body-lycra-basico", "Inactivo",
 				new BigDecimal("28900.00"), bodies, "https://placehold.co/600x800", false));
+		productRepository.save(new Product("Medias Red", "medias-red", "Inactivo",
+				new BigDecimal("9900.00"), medias, "https://placehold.co/600x800", false));
 
 		// Force reads to hit the database instead of the persistence context.
 		entityManager.flush();
@@ -76,7 +82,7 @@ class CatalogApiIntegrationTest {
 	}
 
 	@Test
-	void listsCategoriesSortedByName() throws Exception {
+	void listsOnlyCategoriesWithActiveProductsSortedByName() throws Exception {
 		mockMvc.perform(get("/api/categories"))
 			.andExpect(status().isOk())
 			.andExpect(jsonPath("$", hasSize(2)))

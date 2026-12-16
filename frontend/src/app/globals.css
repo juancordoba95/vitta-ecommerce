@@ -28,6 +28,21 @@
   --font-script: var(--font-pinyon-script), cursive;
 }
 
+/*
+ * Brand gradient buttons: the same butter → peach → orchid as the banner, with charcoal
+ * text. Literal colors on purpose so they stay bright in the admin dark mode too.
+ */
+@utility btn-vitta {
+  background-image: linear-gradient(90deg, #fff1b8, #fcd5c8, #f7b6ee);
+  color: #2b2523;
+}
+
+/* Reversed, for buttons sitting on the gradient banner itself. */
+@utility btn-vitta-reverse {
+  background-image: linear-gradient(90deg, #f7b6ee, #fcd5c8, #fff1b8);
+  color: #2b2523;
+}
+
 /* Accent gradient: use sparingly (banner, labels). */
 @utility bg-vitta-gradient {
   background-image: linear-gradient(

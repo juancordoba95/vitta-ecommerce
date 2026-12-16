@@ -6,6 +6,7 @@ import com.vitta.backend.admin.catalog.dto.CategoryRequest;
 import com.vitta.backend.catalog.dto.CategoryResponse;
 import com.vitta.backend.catalog.entity.Category;
 import com.vitta.backend.catalog.repository.CategoryRepository;
+import com.vitta.backend.catalog.repository.ProductRepository;
 import com.vitta.backend.catalog.service.SlugGenerator;
 import com.vitta.backend.common.error.ConflictException;
 import com.vitta.backend.common.error.ResourceNotFoundException;
@@ -22,6 +23,8 @@ public class AdminCategoryService {
 	static final int SLUG_MAX_LENGTH = 120;
 
 	private final CategoryRepository categoryRepository;
+
+	private final ProductRepository productRepository;
 
 	@Transactional(readOnly = true)
 	public List<CategoryResponse> findAll() {
@@ -64,6 +67,21 @@ public class AdminCategoryService {
 		}
 		category.update(request.name().strip(), slug);
 		return CategoryResponse.from(category);
+	}
+
+	/**
+	 * Deletes an empty category. Products always need a category, so one that still has
+	 * products (active or hidden) can't be deleted: move or delete them first.
+	 * @throws ResourceNotFoundException if the category does not exist
+	 * @throws ConflictException if any product still uses it
+	 */
+	public void delete(Long id) {
+		Category category = categoryRepository.findById(id)
+			.orElseThrow(() -> new ResourceNotFoundException("Category", String.valueOf(id)));
+		if (productRepository.existsByCategoryId(id)) {
+			throw new ConflictException("Category '%s' still has products".formatted(category.getSlug()));
+		}
+		categoryRepository.delete(category);
 	}
 
 	private static ConflictException slugTaken(String slug) {

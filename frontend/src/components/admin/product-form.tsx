@@ -111,7 +111,7 @@ function EditForm({
       <button
         type="submit"
         disabled={saving}
-        className="h-12 w-full rounded-full bg-rose text-[0.7rem] tracking-label text-on-rose uppercase transition-colors hover:bg-rose-dark disabled:cursor-not-allowed disabled:opacity-35 sm:w-auto sm:px-8"
+        className="h-12 w-full rounded-full btn-vitta text-[0.7rem] tracking-label uppercase transition-[filter] hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-35 sm:w-auto sm:px-8"
       >
         {saving ? "Guardando…" : "Guardar datos"}
       </button>

@@ -60,3 +60,25 @@ export async function updateCategory(
     return { success: false, error: extractError(error) };
   }
 }
+
+export type DeleteCategoryResult = { success: true } | { success: false; error: string };
+
+/** Only empty categories can be deleted (the backend answers 409 otherwise). */
+export async function deleteCategory(id: number): Promise<DeleteCategoryResult> {
+  try {
+    await adminFetch<void>(`/api/admin/categories/${id}`, { method: "DELETE" });
+    updateTag(CATALOG_CACHE_TAG);
+    revalidatePath("/admin/categorias");
+    return { success: true };
+  } catch (error) {
+    if (error instanceof AdminUnauthorizedError) redirect(SESSION_EXPIRED_PATH);
+    if (error instanceof ApiError && error.status === 409) {
+      return {
+        success: false,
+        error: "Tiene productos (publicados u ocultos). Pasalos a otra categoría antes de borrarla.",
+      };
+    }
+    if (error instanceof ApiError && error.status === 404) return { success: true }; // already gone
+    return { success: false, error: "No se pudo borrar. Intentá de nuevo." };
+  }
+}

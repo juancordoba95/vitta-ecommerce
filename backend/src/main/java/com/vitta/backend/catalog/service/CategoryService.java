@@ -15,8 +15,9 @@ public class CategoryService {
 
 	private final CategoryRepository categoryRepository;
 
+	/** Public list: only categories with active products, so the store never shows an empty filter. */
 	public List<CategoryResponse> findAll() {
-		return categoryRepository.findAllByOrderByNameAsc().stream().map(CategoryResponse::from).toList();
+		return categoryRepository.findAllWithActiveProductsOrderByNameAsc().stream().map(CategoryResponse::from).toList();
 	}
 
 }
