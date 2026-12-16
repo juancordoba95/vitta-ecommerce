@@ -84,7 +84,7 @@ Base path `/api`, JSON. The catalog and cart endpoints below are public and read
 
 | Method | Path | Description |
 | --- | --- | --- |
-| `GET` | `/api/categories` | All categories, sorted by name. |
+| `GET` | `/api/categories` | Categories with at least one active product, sorted by name (empty categories are never shown as store filters). |
 | `GET` | `/api/products?category={slug}` | Active products sorted by name; `category` is optional. |
 | `GET` | `/api/products/{slug}` | Active product detail with category, images and variants. |
 | `POST` | `/api/cart/validate` | Checks a client-side cart against current prices and stock. |
@@ -169,7 +169,7 @@ Response, always `200` for a valid body even if some items have problems:
 - `401`: wrong login credentials; missing, malformed or expired token (also any route outside the access rules below).
 - `403`: valid token without the `ADMIN` role.
 - `404`: (admin) unknown product, variant, category or image id, including a `categoryId` in a product body.
-- `409`: (admin) explicit slug already in use, repeated size in a product, more than 8 images per product.
+- `409`: (admin) explicit slug already in use, repeated size in a product, more than 8 images per product, deleting a category that still has products.
 - `413`: image file over 5 MB (or a multipart request over 45 MB).
 - `429`: too many failed logins (with `Retry-After`).
 - `500`: unexpected error (generic message; details are only logged).
@@ -233,7 +233,8 @@ Catalog management for the admin panel. Everything is under `/api/admin/**` (rol
 | `DELETE` | `/api/admin/variants/{id}` | | `204` |
 | `GET` | `/api/admin/categories` | | `200` all categories by name |
 | `POST` | `/api/admin/categories` | `{ "name", "slug"? }` | `201` category + `Location` |
-| `PUT` | `/api/admin/categories/{id}` | `{ "name", "slug"? }` | `200` category (no delete) |
+| `PUT` | `/api/admin/categories/{id}` | `{ "name", "slug"? }` | `200` category |
+| `DELETE` | `/api/admin/categories/{id}` | | `204`; `409` if any product (active or hidden) still uses it |
 | `POST` | `/api/admin/products/{id}/images` | `multipart/form-data`, one or more `files` parts | `201` whole gallery |
 | `PUT` | `/api/admin/products/{id}/images/order` | `{ "imageIds": [3, 1, 2] }` | `200` whole gallery |
 | `DELETE` | `/api/admin/images/{id}` | | `204` |
@@ -269,7 +270,7 @@ Catalog management for the admin panel. Everything is under `/api/admin/**` (rol
 - `size` required (≤ 10), stored trimmed and uppercase; unique per product, case-insensitive → `409` if repeated. `stock` required, `0`–`9999`.
 - Deleting a variant is physical; carts holding it get `NOT_FOUND` on validation.
 
-**Categories**: `name` required (≤ 100), `slug` optional (≤ 120) with the slug rules above. No delete (every product needs one).
+**Categories**: `name` required (≤ 100), `slug` optional (≤ 120) with the slug rules above. Can be deleted only while no product (active or hidden) uses it; otherwise `409`.
 
 **Images**
 - Upload: JPEG, PNG or WebP only, detected from the **file content** (magic bytes), not the extension or declared content type → otherwise `400`. Max **5 MB per file** (`413`) and **8 images per product** (`409`, counting the existing ones). All files are validated before anything is stored; new images go after the existing ones.
@@ -474,7 +475,7 @@ All admin mutations use **Server Actions** (`"use server"`) that call `adminFetc
 | `/admin/productos` | Paginated list (20/page) with text search (`q`), category filter and URL-driven pagination. Each row: thumbnail, name (link), price (ARS), category and status badge (Publicado/Oculto). Mobile: card list; desktop: table. |
 | `/admin/productos/nuevo` | Create form (name, description, price, category, slug optional). Creates inactive; redirects to the edit page on success via `createProductAction`. |
 | `/admin/productos/[id]` | Edit page with four sections: **Publicación** (toggle with stock/image warnings), **Datos** (full edit form, inline save), **Talles y stock** (add, quick-edit stock per row, delete with inline confirm), **Fotos** (upload, reorder ↑/↓, delete with inline confirm, cover badge on position 0). |
-| `/admin/categorias` | Full list with inline create and edit forms (name, slug optional). No delete (by spec). |
+| `/admin/categorias` | Full list with inline create and edit forms (name, slug optional). Delete only when the category has no products (inline confirm; a `409` shows why). |
 
 #### Image upload flow
 
@@ -501,6 +502,8 @@ All admin mutations use **Server Actions** (`"use server"`) that call `adminFetc
 `remotePatterns` includes `res.cloudinary.com`; the backend host (from `BACKEND_URL`, path `/uploads/**`) is whitelisted only in development, for local storage.
 
 ## Changelog
+
+- **2026-12-15**: UI polish and category cleanup: rose accent (`--color-rose`, AA with white text), warm `blush` store background, card-style products, Vitta monogram favicon/app icons, admin dark mode (tokens re-pointed under `html[data-admin-theme="dark"]`, toggle stored in `localStorage`). Public `GET /api/categories` now lists only categories with active products; admin can delete empty categories (`DELETE /api/admin/categories/{id}`, `409` if it has products) with an inline two-step confirm.
 
 - **2026-11-26**: Production deploy documented (`docs/deploy.md`): database moved from Aiven (free MySQL plan retired) to TiDB Cloud Starter (AWS us-east-1, `utf8mb4_0900_ai_ci`, port 4000, `sslMode=VERIFY_IDENTITY`; CHECK constraints are ignored, validation stays in the backend), Render `vitta-backend` deployed manually from the public repo URL with an external health-check ping, Netlify `vittabymarie` with `@netlify/plugin-nextjs` declared explicitly and public visibility, Cloudinary URL format and key rotation, troubleshooting section. Stack references updated (Vercel → Netlify, Aiven → TiDB Cloud).
 
