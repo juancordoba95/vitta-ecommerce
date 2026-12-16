@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { AdminCategory } from "@/lib/admin/admin-types";
-import { createCategory, updateCategory } from "@/app/admin/(panel)/categorias/actions";
+import { createCategory, deleteCategory, updateCategory } from "@/app/admin/(panel)/categorias/actions";
 
 const inputCls =
   "h-10 w-full rounded-soft border border-charcoal/20 bg-white/70 px-3 text-sm text-charcoal transition-colors hover:border-charcoal/40 focus:border-charcoal disabled:opacity-60";
@@ -39,6 +39,7 @@ export function CategoryManager({ initialCategories }: Props) {
                 key={cat.id}
                 category={cat}
                 onEdit={() => setEditingId(cat.id)}
+                onDeleted={() => setCategories((prev) => prev.filter((c) => c.id !== cat.id))}
               />
             ),
           )}
@@ -65,25 +66,78 @@ export function CategoryManager({ initialCategories }: Props) {
   );
 }
 
+const rowActionCls =
+  "text-[0.65rem] tracking-label uppercase text-charcoal/50 underline-offset-2 hover:text-charcoal hover:underline disabled:opacity-50";
+
+/** Category row with edit and a two-step delete (asks for confirmation inline). */
 function CategoryRow({
   category,
   onEdit,
+  onDeleted,
 }: {
   category: AdminCategory;
   onEdit: () => void;
+  onDeleted: () => void;
 }) {
+  const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleDelete() {
+    setDeleting(true);
+    setError(null);
+    const result = await deleteCategory(category.id);
+    setDeleting(false);
+    if (result.success) onDeleted();
+    else {
+      setError(result.error);
+      setConfirming(false);
+    }
+  }
+
   return (
-    <div className="flex items-center justify-between gap-4 bg-white/20 px-4 py-3">
-      <div>
-        <p className="font-medium text-sm">{category.name}</p>
-        <p className="text-xs text-charcoal/50">/{category.slug}</p>
+    <div className="flex flex-col gap-2 bg-white/20 px-4 py-3">
+      <div className="flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          <p className="font-medium text-sm">{category.name}</p>
+          <p className="text-xs text-charcoal/50">/{category.slug}</p>
+        </div>
+        {confirming ? (
+          <div className="flex shrink-0 items-center gap-3">
+            <span className="text-xs text-charcoal/70">¿Borrar?</span>
+            <button
+              onClick={handleDelete}
+              disabled={deleting}
+              className="h-8 rounded-full bg-danger px-4 text-[0.65rem] tracking-label text-cream uppercase transition-opacity hover:opacity-85 disabled:opacity-50"
+            >
+              {deleting ? "Borrando…" : "Sí, borrar"}
+            </button>
+            <button onClick={() => setConfirming(false)} disabled={deleting} className={rowActionCls}>
+              Cancelar
+            </button>
+          </div>
+        ) : (
+          <div className="flex shrink-0 items-center gap-4">
+            <button onClick={onEdit} className={rowActionCls}>
+              Editar
+            </button>
+            <button
+              onClick={() => {
+                setError(null);
+                setConfirming(true);
+              }}
+              className={`${rowActionCls} hover:text-danger`}
+            >
+              Borrar
+            </button>
+          </div>
+        )}
       </div>
-      <button
-        onClick={onEdit}
-        className="text-[0.65rem] tracking-label uppercase text-charcoal/50 underline-offset-2 hover:text-charcoal hover:underline"
-      >
-        Editar
-      </button>
+      {error && (
+        <p role="alert" className="text-xs text-danger">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
